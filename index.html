@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>서우 앨범 · 시안 고르기</title>
+<meta name="theme-color" content="#FBF7F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="서우 앨범">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F3E3D3'/%3E%3Ccircle cx='32' cy='34' r='16' fill='%23E7B995'/%3E%3Cpath d='M15 29c1-11 8-17 17-17s16 6 17 17c-4-3-7-6-9-10-4 4-14 7-25 10z' fill='%237A5340'/%3E%3Ccircle cx='27' cy='35' r='1.8' fill='%234B3227'/%3E%3Ccircle cx='37' cy='35' r='1.8' fill='%234B3227'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#FBF7F2;
+    --card:#FFFFFF;
+    --ink:#2B2320;
+    --muted:#8C7E76;
+    --line:#EDE4DA;
+    --accent:#C98A5E;
+    --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font);
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+    padding:calc(26px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
+  }
+  main{width:100%;max-width:420px}
+
+  header{margin:6px 0 26px}
+  .kicker{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--accent);
+    background:#F7E9DC;
+    border-radius:999px;
+    padding:5px 11px;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:27px;
+    line-height:1.32;
+    letter-spacing:-.02em;
+    margin:0 0 8px;
+    font-weight:700;
+  }
+  header p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+
+  .list{display:flex;flex-direction:column;gap:12px}
+  .pick{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:18px 16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:0 1px 2px rgba(43,35,32,.04),0 8px 20px -14px rgba(43,35,32,.28);
+    text-decoration:none;
+    color:inherit;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  }
+  .pick:active{
+    transform:scale(.985);
+    border-color:#DCC8B6;
+    box-shadow:0 1px 2px rgba(43,35,32,.05);
+  }
+  .badge{
+    flex:0 0 auto;
+    width:46px;height:46px;
+    border-radius:14px;
+    display:grid;place-items:center;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    color:#7A4E33;
+    background:#F6E7D8;
+  }
+  .pick:nth-child(2) .badge{color:#3F5A78;background:#E4EDF6}
+  .pick:nth-child(3) .badge{color:#8A5570;background:#F6E3EC}
+  .txt{min-width:0;flex:1}
+  .txt strong{
+    display:block;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    margin-bottom:3px;
+  }
+  .txt span{
+    display:block;
+    font-size:12.5px;
+    line-height:1.45;
+    color:var(--muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .go{
+    flex:0 0 auto;
+    color:#BFB0A6;
+    font-size:19px;
+    line-height:1;
+    padding-left:2px;
+  }
+
+  .note{
+    margin:24px 4px 0;
+    font-size:12px;
+    line-height:1.65;
+    color:var(--muted);
+  }
+  .note code{
+    font-family:var(--font);
+    font-size:11.5px;
+    color:#6F625B;
+    background:#F3ECE5;
+    border-radius:5px;
+    padding:1px 5px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="kicker">시안 3종</span>
+    <h1>어떤 앨범으로<br>쓸지 골라 주세요</h1>
+    <p>세 가지 모두 같은 기능이에요. 디자인만 다르니 마음에 드는 걸 여시면 돼요.</p>
+  </header>
+
+  <div class="list">
+    <a class="pick" href="1a/">
+      <span class="badge">1-A</span>
+      <span class="txt">
+        <strong>애플 스토리형</strong>
+        <span>사진이 크게, 조용하고 깔끔하게</span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="pick" href="1b/">
+      <span class="badge">1-B</span>
+      <span class="txt">
+        <strong>토스 타임라인형</strong>
+        <span>날짜별 카드로 한눈에 훑어보기</span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="pick" href="2d/">
+      <span class="badge">2-D</span>
+      <span class="txt">
+        <strong>아기자기 육아다꾸형</strong>
+        <span>손글씨 폰트와 파스텔로 꾸미기</span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+  </div>
+
+  <p class="note">
+    사진 원본은 이 기기 안에만 저장돼요. 홈 화면에 추가하면 앱처럼 열려요.<br>
+    세 버전은 서로 다른 앨범으로 저장되니, 하나만 골라 쓰셔도 괜찮아요.
+  </p>
+</main>
+</body>
+</html>
